@@ -1,0 +1,9 @@
+{{- if not (lookup "v1" "Namespace" "" .Release.Namespace) }}
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    "helm.sh/resource-policy": keep
+  name: {{ .Values.namespace }}
+  labels: {{ include "common.labels" . | nindent 4 }}
+{{- end }}

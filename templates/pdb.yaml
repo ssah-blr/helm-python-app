@@ -1,0 +1,15 @@
+{{- range .Values.apps }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .name }}-pdb
+  namespace: {{ $.Values.namespace }}
+  labels:
+    app: {{ .name }}{{ include "common.labels" $ | nindent 4 }}
+spec:
+  maxUnavailable: {{ $.Values.pdb.maxUnavailable }}
+  selector:
+    matchLabels:
+      app: {{ .name }}
+{{- end }}

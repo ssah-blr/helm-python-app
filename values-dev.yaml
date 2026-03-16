@@ -1,0 +1,16 @@
+namespace: app-dev
+
+replicaCount: 3
+
+labels:
+  team: sre
+  env: dev
+  app: fibonacci
+  tier: application
+
+imageTags:
+  fweb: 69
+  fapp: 64
+
+pdb:
+  maxUnavailable: "50%"

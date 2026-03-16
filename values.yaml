@@ -1,0 +1,45 @@
+namespace: app-dev
+
+replicaCount: 2
+
+labels:
+  team: sre
+  env: dev
+  app: fibonacci
+  tier: application
+
+imageTags:
+  fweb: latest
+  fapp: latest
+
+pdb:
+  maxUnavailable: "50%"
+
+apps:
+  - name: fweb
+    image:
+      repository: ssahblr/python-web
+      pullPolicy: IfNotPresent
+    containerPort: 5500
+    service:
+      name: fweb-svc
+      type: ClusterIP
+      port: 5500
+
+  - name: fapp
+    image:
+      repository: ssahblr/python-app
+      pullPolicy: IfNotPresent
+    containerPort: 5501
+    service:
+      name: fibonacci-app-service
+      type: ClusterIP
+      port: 5501
+
+resources:
+  requests:
+    cpu: 20m
+    memory: 128Mi
+  limits:
+    cpu: 100m
+    memory: 256Mi

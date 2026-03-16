@@ -1,0 +1,16 @@
+namespace: app-qa
+
+replicaCount: 2
+
+labels:
+  team: sre
+  env: qa
+  app: fibonacci
+  tier: application
+
+imageTags:
+  fweb: 69
+  fapp: 64
+
+pdb:
+  maxUnavailable: "50%"

@@ -1,0 +1,16 @@
+namespace: app-prd
+
+replicaCount: 2
+
+labels:
+  team: sre
+  env: prd
+  app: fibonacci
+  tier: application
+
+imageTags:
+  fweb: 69
+  fapp: 64
+
+pdb:
+  maxUnavailable: "50%"
