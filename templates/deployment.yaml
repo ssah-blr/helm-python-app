@@ -19,6 +19,14 @@ spec:
         app: {{ .name }}
         {{- include "common.labels" $ | nindent 8 }}
     spec:
+      {{- with $.Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $.Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - name: {{ .name }}
           image: "{{ .image.repository }}:{{ index $.Values.imageTags .name }}"
